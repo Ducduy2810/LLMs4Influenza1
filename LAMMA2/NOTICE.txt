@@ -1,0 +1,17 @@
+Architecture references and modifications
+Frozen Llama 2/Llama 3/Gemma 2 forecasting heads follow the local influenza repository:
+patch projection -> frozen pretrained decoder -> FC512 LeakyReLU -> horizon readout.
+Pure forecasting uses AutoModel (no unused causal language-model output head).
+First 6 layers, fixed pretrained weights, FP32, no calendar/retrieval.
+Every arm/fold starts from fresh trainable parameters and the same frozen backbone.
+
+Time-LLM adapted from KimMeen/Time-LLM (Apache License 2.0),
+commit b13e881f86cd0475ce1b72c17110430663334955.
+https://github.com/KimMeen/Time-LLM
+Changes: weekly univariate Flu/ILI shared evaluation protocol; GPT-2 default;
+float32 instead of hardcoded BF16; frozen model eval; input-only surveillance
+description; left-pad attention masks and position IDs; prompt length 256;
+matched length52/patch16/stride2; no future covariates or target-derived prompts.
+This is an adapted architecture experiment, not a reproduction of the original
+Time-LLM paper's dataset protocol or full-depth Llama benchmark.
+Pretrained checkpoints remain under their respective model licenses.
