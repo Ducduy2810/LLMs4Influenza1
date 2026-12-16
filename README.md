@@ -19,8 +19,8 @@ No separate Kaggle Input dataset is required by these notebooks because they emb
 The GPT-2 result used Python 3.13, PyTorch 2.11.0+cu130, Transformers 5.20.2, and Tokenizers 0.23.3. The exact package environment may differ by model notebook; keep the Kaggle-provided PyTorch/CUDA build and follow the setup cell in the selected notebook.
 
 ## Files
-
-- `flu_horizon_5datasets_csv.zip` contains the five source CSV files.
+- `dataset/5datasets_csv.zip` contains the five source CSV files.
+- Each model folder (`ChatGPT2/`, `GPT4TS/`, `LLAMA2/`, `LLAMA3/`, `GEMMA2/`, `TIMELLM/`) contains its Kaggle notebook and Python modules.
 - `experiment.py`, `common.py`, `direct_core.py`, `report_base.py`, and `horizon_report.py` are the GPT-2 pipeline modules at the repository root.
 - The model-specific notebooks embed their corresponding source modules so each can be run independently in Kaggle.
 
